@@ -2,20 +2,21 @@ import java.util.*;
 
 class Solution {
     boolean solution(String s) {
-        Deque<Character> stack = new ArrayDeque<>();
+        boolean answer = true;
+        Deque<Character> sta = new ArrayDeque<>();
         
         for (char ch : s.toCharArray()) {
             if (ch == '(') {
-                stack.push(ch);
-            } else {
-                if (stack.isEmpty()) {
+                sta.push(ch);
+            }
+            else {
+                if (sta.isEmpty()) {
                     return false;
                 }
-                
-                stack.pop();
+                sta.pop();
             }
         }
-        
-        return stack.isEmpty();
+
+        return sta.isEmpty();
     }
 }
