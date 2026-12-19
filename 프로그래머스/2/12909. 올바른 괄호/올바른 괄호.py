@@ -1,16 +1,19 @@
 def solution(s):
+    answer = True
     sta = []
     
-    for i in s:
-        if i == "(":
-            sta.append(i)
+    for ch in s:
+        if not sta or ch == "(":
+            sta.append(ch)
         else:
-            if not sta:
-                return False
-            sta.pop()
+            if sta[-1] == "(" and ch == ")":
+                sta.pop()      
+        
+    if sta:
+        return False
+    
+    return True
 
-    return len(sta) == 0
-
-# Stack을 사용해서 문제 풀기
-# list를 통해서 append하기.
-# s == "("면 append, ")"면 앞에와 비교. 만약 "("면 지우기
+"""
+1. 스택 사용
+"""
